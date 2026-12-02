@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problems 383 and 382: two explicit witnesses"
+  description: >-
+    Two explicit witnesses, each verified in Lean from explicit factorizations. For Erdős Problem
+    383, the prime p = 169638367 is the largest prime factor of the product of p^2 + i over
+    0 <= i <= 13, the case k = 13 (the previous record was k = 12). For Erdős Problem 382(ii), the
+    product of the 18 consecutive integers from 12339873448110272 to 12339873448110289 has largest
+    prime factor 111084983, which divides it to at least the second power, an interval of width
+    17 (the previous record was 15).
+  authors:
+    - "Manan Gupta"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Manan Gupta"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11Y05"]
+
+sources:
+  - title: "Explicit witnesses for Erdős Problems 383 (k = 13) and 382 (width 17)"
+    type: original-proof
+    relationship: other
+    note: >-
+      Both witnesses were found by computer search and are first presented in this formalization
+      and in the formal-conjectures pull requests google-deepmind/formal-conjectures#8239 and #8241.
+  - title: "Erdős Problem 383"
+    authors:
+      - "T. Bloom"
+    type: web discussion
+    location: "https://www.erdosproblems.com/383"
+    relationship: background
+    note: "Statement of the problem and the previous record k = 12."
+  - title: "Erdős Problem 382"
+    authors:
+      - "T. Bloom"
+    type: web discussion
+    location: "https://www.erdosproblems.com/382"
+    relationship: background
+    note: "Statement of the problem and the previous record width 15."
+
+related_formalizations:
+  - id: "https://github.com/mnn31/erdos-lean/blob/521f9e87e9416a8043365d7b84279d1389850a2e/ErdosLean/Erdos383K13.lean"
+    relationship: supersedes
+    note: "The same proof on Lean 4.33.1."
+  - id: "https://github.com/mnn31/erdos-lean/blob/f47d150fd0b7b7e36164ddad1fc12317af72bc76/ErdosLean/Erdos382Width17.lean"
+    relationship: supersedes
+    note: "The same proof on Lean 4.33.1."
+
+status:
+  scope: >-
+    Formalized: the two explicit statements in Challenge.lean. Not claimed: the infinitude
+    questions of Problems 383 and 382, which remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      framework: "Claude Code"
+      tool_setup: "Proofs and Lean formalization assisted with Claude (Anthropic): agents ran the searches and wrote the Lean proofs."
+      cost:
+        wall_time: "a few hours of agent runs"
+        spend_usd: "subscription-based"
+        hardware: "API-only, plus a local machine for searches and Lean builds"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "Manan Gupta directed the work, checked the builds and axioms, and is responsible for this submission."
+
+fidelity:
+  divergences: >-
+    Nat.maxPrimeFac is Mathlib's definition (the list's last element with default n); the
+    formal-conjectures definition differs only in its handling of n = 1 and agrees with it on
+    every natural number.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "none"
+  notes: "Each factorization was checked independently by agent referees; both PRs were approved by a formal-conjectures reviewer."
+
+alignment:
+  namespace: "Erdos383"
+  statements:
+    - source: "Erdős Problem 383, k = 13"
+      lean: "Erdos383.erdos_383.variants.k_eq_13"
+      module: "Challenge"
+      status: "proved"
+      note: "Witness p = 169638367."
+    - source: "Erdős Problem 382(ii), width 17"
+      lean: "Erdos382.erdos_382.variants.width_17"
+      module: "Challenge"
+      status: "proved"
+      note: "Largest prime 111084983, whose square divides the product."
+
+acknowledgements: "Built on Mathlib. The statements follow the formal-conjectures project."

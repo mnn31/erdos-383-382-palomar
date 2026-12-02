@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos382.erdos_382.variants.width_17",
+    "Erdos383.erdos_383.variants.k_eq_13"
+  ],
+  "definition_names": ["Erdos382.LargestPrimeRepeated"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
