@@ -63,7 +63,7 @@ automation:
     - method: agent
       models: ["Claude Opus"]
       framework: "Claude Code"
-      tool_setup: "Proofs and Lean formalization assisted with Claude (Anthropic): agents ran the searches and wrote the Lean proofs."
+      tool_setup: "AI agents ran the searches and wrote the Lean proofs."
       cost:
         wall_time: "a few hours of agent runs"
         spend_usd: "subscription-based"
